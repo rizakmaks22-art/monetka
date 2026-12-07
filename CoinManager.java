@@ -241,7 +241,8 @@ public final class CoinManager {
 
     private static void hitCoin(Route r, ItemEntity coin, ServerLevel level, int now) {
         r.hits++;
-        r.arrow.setBaseDamage(r.arrow.getBaseDamage() + DAMAGE_PER_COIN);
+        r.damage += DAMAGE_PER_COIN;
+        r.arrow.setBaseDamage(r.damage);
         Vec3 p = coin.position();
         level.sendParticles(ParticleTypes.CRIT, p.x, p.y + 0.2, p.z, 12, 0.15, 0.15, 0.15, 0.2);
         float pitch = 1.0f + 0.25f * r.hits;
@@ -271,6 +272,7 @@ public final class CoinManager {
     private static LivingEntity findEnemy(ServerLevel level, AbstractArrow arrow) {
         Entity owner = arrow.getOwner();
         LivingEntity best = null;
+                double damage = 2.0;
         double bestDist = Double.MAX_VALUE;
         List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class,
                 arrow.getBoundingBox().inflate(ENEMY_SEARCH_RADIUS),
