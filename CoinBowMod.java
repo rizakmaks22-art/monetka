@@ -23,7 +23,7 @@ public class CoinBowMod implements ModInitializer {
 
         // Ловим только что выпущенные стрелы
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
-            if (entity.getType() == EntityType.ARROW && entity instanceof AbstractArrow arrow) {
+            if (entity instanceof AbstractArrow arrow) {
                 CoinManager.onArrowLoad(arrow);
             }
         });
